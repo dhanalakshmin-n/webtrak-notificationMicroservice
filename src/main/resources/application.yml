@@ -1,0 +1,40 @@
+spring:
+  application:
+    name: notification-service
+  datasource:
+    url: jdbc:postgresql://localhost:5432/webtrak
+    username: postgres
+    password: 12345
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+    properties:
+      hibernate:
+        default_schema: notification_schema
+  flyway:
+    enabled: true
+    schemas: notification_schema
+    locations: classpath:db/migration
+  mail:
+    host: localhost
+    port: 1025
+    username: ""
+    password: ""
+    properties:
+      mail:
+        smtp:
+          auth: false
+          starttls:
+            enable: false
+
+server:
+  port: 8084
+
+jwt:
+  secret: webtrak-auth-secret-change-in-production-min-256-bits
+
+# Retry once on failure; log failures
+notification:
+  retry-count: 1
